@@ -58,6 +58,7 @@ MOJIBAKE = re.compile(rf"[\u00c2-\u00f4]{_TAIL}{{1,3}}")
 # active set. Maps Question_ID -> reason.
 EXCLUDE_FROM_ACTIVE = {
     "1030153": "near-duplicate of Question_ID 2553795 (owner kept 2553795)",
+    "1259439": "near-duplicate of Question_ID 1155199 (owner kept 1155199)",
 }
 
 DNA_EXAMPLES = [

@@ -72,7 +72,7 @@ Question_ID,Question,Flag,Detail
 3055896,Someone I love has been diagnosed with schizophrenia. How can I help?,region_terms,.ca; 1-800-SUICIDE; BC; gov.bc
 3055896,Someone I love has been diagnosed with schizophrenia. How can I help?,phone_number,1-800-784-2433; 1-800-SUICIDE; 911
 3055896,Someone I love has been diagnosed with schizophrenia. How can I help?,long_answer,8492 characters
-4200873,I’m a young person and one of my parents has a mental illness. What can I do?,region_terms,.ca; BC; CMHA; Vancouver; vancouver
+4200873,I’m a young person and one of my parents has a mental illness. What can I do?,region_terms,.ca; BC; CMHA; vancouver; Vancouver
 4200873,I’m a young person and one of my parents has a mental illness. What can I do?,phone_number,1-800-668-6868
 4200873,I’m a young person and one of my parents has a mental illness. What can I do?,long_answer,2328 characters
 2447683,"Cannabis is legally allowed to 19+ but there are doctor groups saying it’s potentially harmful to age 25. Any use or certain use? What’s myth and what’s fact? If I’m a parent, what should I tell my young adult?",region_terms,.ca; BC; Canad
@@ -110,3 +110,4 @@ Question_ID,Question,Flag,Detail
 3221856,What is the evidence on vaping?,medication_question,personal medical advice risk
 3221856,What is the evidence on vaping?,long_answer,3078 characters
 1030153,How can I find a mental health professional for myself or my child?,excluded_from_active,near-duplicate of Question_ID 2553795 (owner kept 2553795)
+1259439,If I become involved in treatment what do I need to know?,excluded_from_active,near-duplicate of Question_ID 1155199 (owner kept 1155199)

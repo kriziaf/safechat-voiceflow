@@ -1,11 +1,6 @@
 # Intent generation report
 
-- Input rows (prepared): 51
-- Rows with an Intent: 51
+- Input rows (prepared): 50
+- Rows with an Intent: 50
 - Errors: 0
-- Items for review: 2
-
-## For review
-
-- line 12: intent 'become_involved_treatment_need1' ends in a digit (collision suffix from upstream)
-- near-duplicate questions: If I become involved in treatment, what do I need to know? | If I become involved in treatment what do I need to know?
+- Items for review: 0

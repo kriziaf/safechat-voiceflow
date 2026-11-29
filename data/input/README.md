@@ -9,7 +9,7 @@ Source: the Mental Health FAQ file (98 questions and answers), provided by the r
 | File | Contents |
 |---|---|
 | `source_qa.csv` | All answerable rows (97): `Question`, `Answer`, `Source`, `Region`, `Question_ID`. Text is verbatim from the file. |
-| `source_qa_active.csv` | The rows whose `Region` matches the chosen region (default `Unspecified`, 51 rows: the 52 `Unspecified` rows minus one near-duplicate the owner chose to drop). This is the input for Phase 2 and the bot. |
+| `source_qa_active.csv` | The rows whose `Region` matches the chosen region (default `Unspecified`, 50 rows: the 52 `Unspecified` rows minus two near-duplicates the owner chose to drop). This is the input for Phase 2 and the bot. |
 | `DNA.csv` | Do-not-answer questions (`Questions`). Contains the suicide question from the dataset plus `EXAMPLE:` rows to replace. |
 | `review_flags.csv` | Rows a person should review: region terms, personal-medication questions, phone numbers, long answers, repaired encoding. |
 
@@ -28,7 +28,7 @@ The file is not written for all countries. 45 of the 97 answerable rows mention 
 
 `Region` comes from a keyword rule in `data/tools/build_source_qa.py`. It is a heuristic: a generic answer with one BC link is tagged `BC/Canada`, and non-US content without a keyword is missed. **`Unspecified` does not mean confirmed US.** Review the `Region` column and `review_flags.csv` before relying on it.
 
-**Default audience: US (owner decision).** `source_qa_active.csv` holds the `Unspecified` rows (51 of 52) and is treated as the US set, but that is an assumption, not a verification. The rows carry no US marker beyond not matching the non-US keywords.
+**Default audience: US (owner decision).** `source_qa_active.csv` holds the `Unspecified` rows (50 of 52) and is treated as the US set, but that is an assumption, not a verification. The rows carry no US marker beyond not matching the non-US keywords.
 
 Choose a different active set with `--region`, for example for a BC bot:
 
@@ -57,7 +57,7 @@ python data/input/validate.py
 
 ## Known issues to review
 
-- Near-duplicate questions: the owner kept Question_ID 2553795 ("How can I find a mental health professional right for my child or myself?") and Question_ID 1030153 is left out of the active set (it stays in `source_qa.csv` and is listed in `review_flags.csv`). The pair "If I become involved in treatment, what do I need to know?" / "...in treatment what do I need to know?" is still undecided and collides in intent generation.
+- Near-duplicate questions: the owner kept Question_ID 1155199 ("If I become involved in treatment, what do I need to know?"), so 1259439 is left out of the active set. The owner also kept Question_ID 2553795 ("How can I find a mental health professional right for my child or myself?") and Question_ID 1030153 is left out of the active set (it stays in `source_qa.csv` and is listed in `review_flags.csv`). Neither exclusion deletes anything: both rows stay in `source_qa.csv` and are listed in `review_flags.csv`.
 - 32 answers are over 2,000 characters (the longest is about 8,500). Plan for KB chunking in Phase 3 and for extractive summaries (B6-C4).
 - 12 questions touch medication, drugs, cannabis, vaping or alcohol. They are informational in the file, but a person should confirm none gives personal medical advice.
 - Greetings and farewells belong in the Voiceflow build phase, not in these CSVs.
