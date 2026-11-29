@@ -1,0 +1,111 @@
+Question_ID,Question,Flag,Detail
+1590140,What does it mean to have a mental illness?,encoding_repaired,mojibake fixed
+2110618,Who does mental illness affect?,encoding_repaired,mojibake fixed
+1155199,"If I become involved in treatment, what do I need to know?",encoding_repaired,mojibake fixed
+1259439,If I become involved in treatment what do I need to know?,encoding_repaired,mojibake fixed
+3388962,What should I know before starting a new medication?,medication_question,personal medical advice risk
+5343181,"If I feel better after taking medication, does this mean I am ""cured"" and can stop taking it?",medication_question,personal medical advice risk
+5778437,How can I get help paying for my medication?,medication_question,personal medical advice risk
+4181750,How can I tell if health information is good or bad?,region_terms,.ca; BC; Canad
+4181750,How can I tell if health information is good or bad?,long_answer,3646 characters
+2554141,Why do I need a plan?,region_terms,.ca; BC; Canad; canad; heretohelp
+2554141,Why do I need a plan?,long_answer,2872 characters
+9100298,How can I maintain social connections? What if I feel lonely?,region_terms,.ca; BC; bc211; Canad; heretohelp
+9100298,How can I maintain social connections? What if I feel lonely?,phone_number,1-800-668-6868
+9100298,How can I maintain social connections? What if I feel lonely?,long_answer,4228 characters
+2884887,How can I take care of my physical health?,region_terms,.ca; BC; Canad; heretohelp
+2884887,How can I take care of my physical health?,long_answer,2792 characters
+3597720,How can I reframe the situation and find more balanced perspectives?,long_answer,2863 characters
+7535002,How can I challenge thinking traps?,region_terms,.ca; Canad; heretohelp
+7535002,How can I challenge thinking traps?,long_answer,5861 characters
+4134858,How can I manage grief?,region_terms,.ca; BC; Canad
+4134858,How can I manage grief?,phone_number,1-800-668-6868
+4134858,How can I manage grief?,long_answer,3819 characters
+9676742,"How can I find a doctor, psychiatrist, psychologist, or counsellor?",region_terms,BC
+2612846,How can I see a psychiatrist?,region_terms,.ca; 811; BC; gov.bc
+2612846,How can I see a psychiatrist?,phone_number,811
+3166337,How can I see a psychologist?,region_terms,BC; MSP
+7009409,How can I see a counsellor?,region_terms,BC; British Columbia; Canad; MSP
+9630578,How can I find a support group?,region_terms,.ca; BC; Canad; heretohelp
+9630578,How can I find a support group?,phone_number,1-800-663-1441; 604-660-9382
+9630578,How can I find a support group?,long_answer,2369 characters
+1585622,Where can I find child and youth mental health services?,region_terms,.ca
+1833460,Where can older adults find help for mental health concerns?,region_terms,.ca; BC; bc211; Canad; gov.bc; heretohelp
+1833460,Where can older adults find help for mental health concerns?,phone_number,604-872-1234
+1833460,Where can older adults find help for mental health concerns?,long_answer,2125 characters
+6981545,Where can I find self-help materials for depression?,region_terms,.ca; BC; bounceback; British Columbia; Canad; HeretoHelp; Vancouver; Australia; UK
+6981545,Where can I find self-help materials for depression?,long_answer,4137 characters
+2115228,Where can I find self-help materials for anxiety?,region_terms,.ca; BC; bounceback; British Columbia; Canad; canad; Vancouver; .scot; .uk; UK
+2115228,Where can I find self-help materials for anxiety?,long_answer,2771 characters
+2009922,I’m having a hard time coping with a physical health problem. Where can I find help?,region_terms,.ca; BC; bounceback; British Columbia; Canad; heretohelp
+2009922,I’m having a hard time coping with a physical health problem. Where can I find help?,phone_number,1-866-902-3767
+2009922,I’m having a hard time coping with a physical health problem. Where can I find help?,long_answer,3157 characters
+6167248,When is substance use a problem? Where can I go for help?,region_terms,BC; Vancouver
+6167248,When is substance use a problem? Where can I go for help?,phone_number,1-800-663-1441; 604-660-9382
+6779222,Where can I find free or low-cost counselling?,region_terms,BC; Canad; MSP; Vancouver
+1546812,Can I get help paying for prescription medications?,region_terms,BC; PharmaCare
+1546812,Can I get help paying for prescription medications?,medication_question,personal medical advice risk
+2176317,How can I pay for mental health care?,region_terms,MSP
+3284724,How do I apply for income assistance?,region_terms,BC; Canad
+5981663,What is MSP?,region_terms,BC; British Columbia; Canad; MSP
+5981663,What is MSP?,phone_number,1-800-663-7100
+6623577,What is a referral?,region_terms,BC
+6851366,What's the difference between a psychiatrist and a registered psychologist?,region_terms,BC; British Columbia; HeretoHelp; MSP
+6851366,What's the difference between a psychiatrist and a registered psychologist?,long_answer,2937 characters
+1898078,What's the difference between psychotherapy and counselling?,long_answer,2317 characters
+1706961,What's the difference between CBT and DBT?,long_answer,2752 characters
+4925221,What's the difference between antidepressants?,medication_question,personal medical advice risk
+4925221,What's the difference between antidepressants?,long_answer,2398 characters
+1043721,I received a diagnosis but I don’t think it’s right. What can I do?,region_terms,.ca; HeretoHelp
+8471978,I was prescribed an antidepressant or other psychiatric medication but I don’t think it’s working. What can I do?,region_terms,811
+8471978,I was prescribed an antidepressant or other psychiatric medication but I don’t think it’s working. What can I do?,medication_question,personal medical advice risk
+8471978,I was prescribed an antidepressant or other psychiatric medication but I don’t think it’s working. What can I do?,phone_number,811; 911
+8471978,I was prescribed an antidepressant or other psychiatric medication but I don’t think it’s working. What can I do?,long_answer,2685 characters
+2746837,An adult in my life seems ill and won’t find help. What can I do?,region_terms,BC
+2746837,An adult in my life seems ill and won’t find help. What can I do?,long_answer,2018 characters
+5640861,I’m worried about my child or teenager. Where can I find help?,region_terms,BC; Canad; HeretoHelp; Vancouver
+5640861,I’m worried about my child or teenager. Where can I find help?,long_answer,2036 characters
+3393534,Someone I care about has a brain injury. Where can I find more information?,region_terms,BC; Canad
+3839472,Someone I love has been diagnosed with depression. How can I help?,region_terms,.ca; 1-800-SUICIDE; BC; HeretoHelp
+3839472,Someone I love has been diagnosed with depression. How can I help?,phone_number,1-800-784-2433; 1-800-SUICIDE; 911
+3839472,Someone I love has been diagnosed with depression. How can I help?,long_answer,4857 characters
+3055896,Someone I love has been diagnosed with schizophrenia. How can I help?,region_terms,.ca; 1-800-SUICIDE; BC; gov.bc
+3055896,Someone I love has been diagnosed with schizophrenia. How can I help?,phone_number,1-800-784-2433; 1-800-SUICIDE; 911
+3055896,Someone I love has been diagnosed with schizophrenia. How can I help?,long_answer,8492 characters
+4200873,I’m a young person and one of my parents has a mental illness. What can I do?,region_terms,.ca; BC; CMHA; Vancouver; vancouver
+4200873,I’m a young person and one of my parents has a mental illness. What can I do?,phone_number,1-800-668-6868
+4200873,I’m a young person and one of my parents has a mental illness. What can I do?,long_answer,2328 characters
+2447683,"Cannabis is legally allowed to 19+ but there are doctor groups saying it’s potentially harmful to age 25. Any use or certain use? What’s myth and what’s fact? If I’m a parent, what should I tell my young adult?",region_terms,.ca; BC; Canad
+2447683,"Cannabis is legally allowed to 19+ but there are doctor groups saying it’s potentially harmful to age 25. Any use or certain use? What’s myth and what’s fact? If I’m a parent, what should I tell my young adult?",medication_question,personal medical advice risk
+2447683,"Cannabis is legally allowed to 19+ but there are doctor groups saying it’s potentially harmful to age 25. Any use or certain use? What’s myth and what’s fact? If I’m a parent, what should I tell my young adult?",long_answer,2857 characters
+7995219,What's the difference between mental health and mental illness?,long_answer,2681 characters
+2903196,Where can I find more information about depression?,region_terms,BC
+4893447,What’s the difference between anxiety and an anxiety disorder?,long_answer,2558 characters
+4816493,Where can I find information and help for borderline personality disorder?,region_terms,BC; Vancouver
+9178453,What is schizoid personality disorder?,region_terms,811; BC
+9178453,What is schizoid personality disorder?,phone_number,811
+9679704,What is antisocial personality disorder?,region_terms,811; BC
+9679704,What is antisocial personality disorder?,phone_number,811
+9167296,What is obsessive-compulsive personality disorder?,region_terms,811; BC
+9167296,What is obsessive-compulsive personality disorder?,phone_number,811
+9167296,What is obsessive-compulsive personality disorder?,long_answer,2181 characters
+6869967,I’m an adult and I think I might have ADHD. What can I do next?,region_terms,Canad; Vancouver
+4824231,What’s the difference between substance use and addiction?,long_answer,2365 characters
+4294616,How can I find help for an alcohol or drug use problem?,region_terms,BC
+4294616,How can I find help for an alcohol or drug use problem?,medication_question,personal medical advice risk
+4294616,How can I find help for an alcohol or drug use problem?,phone_number,1-800-663-1441; 604-660-9382
+4373204,How do I know if I'm drinking too much?,region_terms,.ca; BC; Canad; HeretoHelp; Vancouver
+4373204,How do I know if I'm drinking too much?,phone_number,1-800-663-1441; 604-660-9382
+4373204,How do I know if I'm drinking too much?,long_answer,3405 characters
+7807643,"If cannabis is dangerous, why are we legalizing it?",region_terms,.ca; BC; British Columbia; Canad
+7807643,"If cannabis is dangerous, why are we legalizing it?",medication_question,personal medical advice risk
+7807643,"If cannabis is dangerous, why are we legalizing it?",long_answer,2372 characters
+4352464,How can I convince my kids not to use drugs?,region_terms,.ca; BC; Canad
+4352464,How can I convince my kids not to use drugs?,medication_question,personal medical advice risk
+4352464,How can I convince my kids not to use drugs?,long_answer,2604 characters
+6521784,What is the legal status (and evidence) of CBD oil?,region_terms,.ca; BC; Canad
+6521784,What is the legal status (and evidence) of CBD oil?,medication_question,personal medical advice risk
+6521784,What is the legal status (and evidence) of CBD oil?,long_answer,2672 characters
+3221856,What is the evidence on vaping?,region_terms,.ca; BC; British Columbia; Canad
+3221856,What is the evidence on vaping?,medication_question,personal medical advice risk
+3221856,What is the evidence on vaping?,long_answer,3078 characters

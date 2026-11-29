@@ -43,7 +43,9 @@ Keep all planned SafeChat assets and swap only the runtime:
 
 ## Status
 
-Early planning. Open questions to test:
+Early planning. **Phase 1 (data) is in progress:** `data/input/` holds the Mental Health FAQ (98 questions, provided by the owner and stated to be the Kaggle dataset `narendrageek/mental-health-faq-for-chatbot`) as `source_qa.csv` (97 answerable rows, tagged by `Region`), a 52-row `source_qa_active.csv`, and `DNA.csv`. Every `Source` is `UNVERIFIED`. About half the rows are written for British Columbia, Canada, so the data is not generic across countries. This is not medical advice and not a crisis service. See [`data/input/README.md`](data/input/README.md).
+
+Open questions to test:
 
 - Whether generated intents and paraphrases can be bulk-imported into Voiceflow from a file, or need the API.
 - Whether Voiceflow has a native Alexa channel.
