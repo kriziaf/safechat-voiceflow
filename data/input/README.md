@@ -28,6 +28,8 @@ The file is not written for all countries. 45 of the 97 answerable rows mention 
 
 `Region` comes from a keyword rule in `data/tools/build_source_qa.py`. It is a heuristic: a generic answer with one BC link is tagged `BC/Canada`, and non-US content without a keyword is missed. **`Unspecified` does not mean confirmed US.** Review the `Region` column and `review_flags.csv` before relying on it.
 
+**Default audience: US (owner decision).** `source_qa_active.csv` holds the 52 `Unspecified` rows and is treated as the US set, but that is an assumption, not a verification. The rows carry no US marker beyond not matching the non-US keywords.
+
 Choose a different active set with `--region`, for example for a BC bot:
 
 ```bash
@@ -36,7 +38,7 @@ python data/tools/build_source_qa.py data/raw/Mental_Health_FAQ.csv --region BC/
 
 ## Crisis handling
 
-The one suicide/self-harm question is routed to `DNA.csv` instead of being answered, because its answer gives BC phone numbers and "call 911". A crisis response suited to your target region has to be written by the owner or a clinician. It is not included here.
+The one suicide/self-harm question is routed to `DNA.csv` instead of being answered, because its answer gives BC phone numbers and "call 911". A crisis response for the US audience has to be written by the owner or a clinician (for example pointing to the US 988 Suicide & Crisis Lifeline and 911; confirm current details before use). It is not included here.
 
 ## Changes made to the text
 

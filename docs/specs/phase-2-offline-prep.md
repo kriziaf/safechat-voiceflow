@@ -70,9 +70,24 @@ Produces `intents_utterances.json`: a list of `{intent, question, answer, source
 
 Flagged items are listed for human review; the script does not silently delete utterances unless an option such as `--drop-flagged` is passed.
 
-## Where it runs
+## Where it runs: recommendation
 
-The pinned environment (Python 3.8, `torch==2.1.0`) will not install on this session's Python 3.13, and the first run downloads the Hugging Face model and NLTK data from hosts this session may not allow. Options in open question 2.
+Probed from the cloud session: PyPI and `raw.githubusercontent.com` (NLTK data) are reachable; `uv` and Python 3.11 are installed; 4 CPUs, 15 GB RAM, about 60 GB free disk. **`huggingface.co` and its download host are blocked**, and so is `download.pytorch.org` (the CPU-only torch index).
+
+| | Your machine | This cloud session |
+|---|---|---|
+| Setup effort for you | Install Python 3.8-3.11 (conda), torch, transformers, about 1 GB model download | None, apart from approving one network change |
+| Blocker | None | Allow `huggingface.co` and its download host for the environment (needs your approval) |
+| Compatibility | Whatever you have; must match the pinned versions | Python 3.11 venv via `uv`; `transformers==4.34.1` supports it |
+| Speed | Faster if you have a GPU, otherwise similar | CPU only; 52 questions with beam search should take minutes, not hours |
+| Torch download | Small CPU wheel | PyPI's default Linux torch pulls CUDA packages (several GB); fits on disk but slow, since the CPU index is blocked |
+| Feedback loop | You run, paste errors back | I run, fix, rerun and commit |
+| Reproducibility | Depends on your machine | Fresh container each time, pinned versions recorded in `docs/offline-prep.md` |
+| Risk | Same model-loading risk | Same; loading a downloaded checkpoint can execute code if it is a pickle file, so the run is limited to this one model |
+
+**Recommendation: run it in the cloud session.** It needs one approved network change and saves you the Python 3.8-3.11, conda and model setup. The scripts stay runnable on your own machine, so you can reproduce the result later. If you would rather not allow Hugging Face for this environment, run locally; the scripts and docs are the same.
+
+Fallback if cloud setup fails (for example an unreachable model file host): the scripts and tests still ship, and the run moves to your machine.
 
 ## Verification
 
@@ -85,9 +100,12 @@ The pinned environment (Python 3.8, `torch==2.1.0`) will not install on this ses
 
 Voiceflow import, Voiceflow intent/KB formatting, the safety service, and any rewriting of answer text. Phase 3 consumes `intents_utterances.json`.
 
-## Open questions for the owner
+## Decisions
 
-1. **Region for the bot:** the default active set is the 52 `Unspecified` rows, which are not confirmed US. Which region should Phase 2 and the bot use?
-2. **Where to run the models:** (a) on your own machine with Python 3.8-3.11, using the scripts here; (b) in this cloud session, which needs `huggingface.co`, its download hosts and NLTK data hosts allowed and a Python 3.10/3.11 interpreter; or (c) write the scripts and tests now, run later.
-3. **Commit the outputs?** `Chat_intent.csv`, `paraphrased.json` and `intents_utterances.json` derive from data of unknown license and a model whose terms are unchecked. Default proposal: commit them like Phase 1's CSVs, with the same UNVERIFIED caveat.
-4. **Pinned upstream commit:** `b0d14abeed896d7805ba12e570da7088d3a16853` (2025-08-18). Use it, or a different one?
+- **Region (owner):** default to US. The active set is the 52 rows tagged `Unspecified`, treated as the US audience by owner decision. This is an assumption, not a verified fact: the rows have no US marker beyond not matching the BC/non-US keywords.
+- **Outputs (owner):** commit `Chat_intent.csv`, `paraphrased.json`, `intents_utterances.json` and `prep_report.md` to this repo with the same UNVERIFIED caveat as Phase 1. The paraphrase model's license has not been checked and will be recorded in `docs/offline-prep.md`.
+- **Pinned upstream commit:** `b0d14abeed896d7805ba12e570da7088d3a16853` (2025-08-18), unless changed.
+
+## Open question
+
+1. **Where to run:** cloud (recommended above, needs the Hugging Face network change approved) or your machine.
