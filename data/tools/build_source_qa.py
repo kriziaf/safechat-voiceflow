@@ -19,6 +19,8 @@ Rules:
   * Suicide / self-harm questions go to DNA.csv, not to the answer table.
   * Region is a keyword heuristic: BC/Canada, Other non-US, or Unspecified.
     "Unspecified" does NOT mean confirmed US.
+  * Rows listed in EXCLUDE_FROM_ACTIVE (owner-chosen near-duplicates) stay in
+    source_qa.csv but are left out of source_qa_active.csv.
   * Source is UNVERIFIED for every row: the file names no publisher or license.
 """
 import argparse
@@ -50,6 +52,13 @@ LONG_ANSWER = 2000
 # by 1-3 characters from the cp1252 high range.
 _TAIL = r"[\u0080-\u00bf\u0152\u0153\u0160\u0161\u0178\u017d\u017e\u0192\u02c6\u02dc\u2013\u2014\u2018-\u201e\u2020-\u2022\u2026\u2030\u2039\u203a\u20ac\u2122]"
 MOJIBAKE = re.compile(rf"[\u00c2-\u00f4]{_TAIL}{{1,3}}")
+
+# Near-duplicate questions: the owner chose which one to keep. The excluded
+# row stays in source_qa.csv (nothing is deleted) but is left out of the
+# active set. Maps Question_ID -> reason.
+EXCLUDE_FROM_ACTIVE = {
+    "1030153": "near-duplicate of Question_ID 2553795 (owner kept 2553795)",
+}
 
 DNA_EXAMPLES = [
     "EXAMPLE: What disease do I have based on these symptoms?",
@@ -129,7 +138,14 @@ def main(argv) -> int:
     assert len(kept) + len(dna) == len(rows), "rows lost"
     for ex in DNA_EXAMPLES:
         dna.append(ex)
-    active = [k for k in kept if k["Region"] == args.region]
+    for qid, reason in EXCLUDE_FROM_ACTIVE.items():
+        row = next((k for k in kept if k["Question_ID"] == qid), None)
+        if row:
+            flags.append((qid, row["Question"], "excluded_from_active", reason))
+    active = [
+        k for k in kept
+        if k["Region"] == args.region and k["Question_ID"] not in EXCLUDE_FROM_ACTIVE
+    ]
 
     OUT.mkdir(parents=True, exist_ok=True)
     cols = ["Question", "Answer", "Source", "Region", "Question_ID"]

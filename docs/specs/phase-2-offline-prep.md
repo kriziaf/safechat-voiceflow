@@ -6,7 +6,7 @@ Status: step 1 built and run; steps 2 and 3 pending.
 
 Plan B, Phase 2 originally ran both upstream scripts (`extract_intent.py`, `paraphraser.py`). It is now reordered because the paraphraser is optional in SafeChat: it only augments training data and does not affect provenance, the do-not-answer list or grounding. Upstream's own `config.json` has a `"Paraphrasing": "ON"` switch, and Voiceflow's knowledge base matches by meaning, so paraphrases may help little there.
 
-Input: `data/input/source_qa_active.csv` (52 rows, region default US by owner decision; `Source` UNVERIFIED; the "US" label is an assumption, not a verification).
+Input: `data/input/source_qa_active.csv` (51 rows, region default US by owner decision; `Source` UNVERIFIED; the "US" label is an assumption, not a verification).
 
 Constraint: upstream (`ai4society/trustworthy-chatbot`) has no LICENSE file, so its code is never copied or modified here. This repo holds wrapper scripts that run an untouched clone pinned at `b0d14abeed896d7805ba12e570da7088d3a16853` (2025-08-18).
 
@@ -28,9 +28,9 @@ Delivered in `data/tools/`:
 
 Outputs committed (owner decision, same UNVERIFIED caveat as Phase 1): `data/output/Chat_intent.csv`, `data/output/prep_report.md`.
 
-Result: 52 of 52 rows have a unique intent, no errors. Items for review: two intents carry upstream's collision suffix (`find_mental_health_professional1`, `become_involved_treatment_need1`), and two questions differ only by a comma ("If I become involved in treatment, what do I need to know?"), so one should be dropped from the data.
+Result: 51 of 51 rows have a unique intent, no errors. The owner kept Question_ID 2553795 of the "find a mental health professional" pair (the other, 1030153, is excluded from the active set), so it now has the plain intent `find_mental_health_professional`. Still open: one intent carries upstream's collision suffix (`become_involved_treatment_need1`) because two treatment questions differ only by a comma, so one should be dropped from the data.
 
-### 2. Phase 3: Voiceflow flow with the 52 questions as they are
+### 2. Phase 3: Voiceflow flow with the 51 questions as they are
 
 Build the flow and test matching without paraphrases. `Chat_intent.csv` gives each question a stable intent name. How Voiceflow takes intents (bulk file vs API), whether it needs them at all, and whether `Source` and `Region` survive knowledge-base retrieval are Phase 3 questions.
 
@@ -47,7 +47,7 @@ Whichever is used, the output must pass these checks before committing: no parap
 
 1. `python -m pytest data/tools/tests` passes.
 2. `bash data/tools/setup_upstream.sh` then `bash data/tools/run_intent_generation.sh` completes; the upstream clone's `git status` is clean afterwards.
-3. `data/output/prep_report.md` shows 52 rows, 0 errors.
+3. `data/output/prep_report.md` shows 51 rows, 0 errors.
 
 ## Decisions
 
@@ -58,5 +58,5 @@ Whichever is used, the output must pass these checks before committing: no parap
 
 ## Open items
 
-1. Which of the two near-duplicate treatment questions to keep.
+1. Which of the two near-duplicate treatment questions (1155199 or 1259439) to keep.
 2. Whether Voiceflow needs the generated intents at all (answered in Phase 3).

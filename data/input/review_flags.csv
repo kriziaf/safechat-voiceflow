@@ -109,3 +109,4 @@ Question_ID,Question,Flag,Detail
 3221856,What is the evidence on vaping?,region_terms,.ca; BC; British Columbia; Canad
 3221856,What is the evidence on vaping?,medication_question,personal medical advice risk
 3221856,What is the evidence on vaping?,long_answer,3078 characters
+1030153,How can I find a mental health professional for myself or my child?,excluded_from_active,near-duplicate of Question_ID 2553795 (owner kept 2553795)
