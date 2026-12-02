@@ -20,6 +20,7 @@ You need git, curl, python3 (3.9+) and either [`uv`](https://docs.astral.sh/uv/)
 | Set up the pinned upstream clone, venv and NLTK data | `make setup` |
 | Run intent generation (writes `data/output/`) | `make intents` |
 | Rebuild the CSVs from the raw FAQ | `make rebuild-data` |
+| Regenerate the Markdown copies of the Word docs | `make docs-md` |
 
 `make help` lists them. Without `make`, each target maps to a command in the `Makefile`.
 
