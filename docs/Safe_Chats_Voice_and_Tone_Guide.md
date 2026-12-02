@@ -4,7 +4,7 @@
 
 How the bot sounds, and what it never says
 
-Version 0.2  \|  December 2, 2026  \|  Draft for owner review
+Version 0.3  \|  December 2, 2026  \|  Draft for owner review
 
 > Draft status. Everything here is proposed. The glossary and every drafted message must be reviewed by the owner, a clinician and people with lived experience before use. Text in amber brackets, like [approved wording needed], marks wording this guide deliberately does not write.
 
@@ -43,7 +43,7 @@ People read chat messages quickly, often on a phone, and sometimes in a hard mom
 
 ### Long answers
 
-Some answers are long. In the current data the median is about 770 characters, and 7 of the 50 active answers are over 2,000. Proposed rule: when an answer is longer than about 600 characters, the bot first offers a shorter version made only from sentences in the original answer, with the full text one tap away. This is the extractive summary planned for Phase 4. Until then, long answers are shown in full.
+Some answers are long. In the current data the median is about 770 characters, and 7 of the 50 active answers are over 2,000. Rule: the bot never sends a long answer as one block. It first sends a short version of up to about 400 characters, made only of sentences copied from the original answer, and then offers the full answer. The full answer goes out as several short messages of about 300 characters, cut at sentence ends, so that nothing is lost and nothing is reworded. A person reads every short version before use, because a short version can leave out a warning.
 
 ## 4. Plain English
 
@@ -194,11 +194,11 @@ Draft wording for ordinary moments, written to this guide. These are **examples 
 
 | Moment | Draft message | Status |
 |---|---|---|
-| Greeting | Hi, I'm an automated assistant. I share general information about mental health from sources I can name. I cannot give medical advice, and I am not a crisis service.<br />[approved crisis resources line needed]<br />What would you like to know? | Draft. Needs clinician review of the crisis line |
-| Answer lead-in | Here is what my source says: | Draft |
-| Source line | Source: [source name] | Draft. Every source is currently marked unverified, so this line must not go public until real citations replace it |
-| Source line (testing only) | I have not been able to verify the source of this answer yet. | Draft. For testing builds |
-| Long answer | This answer is long. Would you like a shorter version? | Draft |
+| Greeting (3 short messages) | 1. Hi, I'm an automated assistant. I share general mental health information, and I always tell you where it comes from.<br />2. I cannot give medical advice, and I am not a crisis service. [approved crisis resources line needed]<br />3. What would you like to know? (with buttons for 3 or 4 common questions) | Draft. Replaces the one-block greeting. Needs clinician review of the crisis line |
+| Answer lead-in | Here is a short answer:<br />Buttons: Show the full answer  /  Ask something else | Draft. Do not add the topic to the lead-in. The short answer is made only of sentences from the source |
+| Source line | Source: [short source name]<br />Never print internal tracking text, file names or IDs | Draft. Every source is currently unverified, so this line must not go public until real citations replace it |
+| Source line (testing only) | Source: Mental Health FAQ (source not yet verified) | Draft. For testing builds |
+| Full answer | Here is the full answer.<br />(short messages, one idea each)<br />Button: Show more | Draft |
 | No trusted answer | I don't have a trusted answer for that. You can ask in different words, or ask about something else. | Draft |
 | Decline | [approved wording needed] | Placeholder. Clinician |
 | Crisis | [approved wording needed] | Placeholder. Clinician |
@@ -252,4 +252,4 @@ Check each new piece of bot text against this list.
 - Structure adapted from the MindWell Content style guide (Leeds, UK). No text from that guide is copied here, and this project is not affiliated with MindWell.
 - SafeChat principles: grounded and traceable answers, a do-not-answer list, extractive summaries, and honesty about the quality of the data. See the SafeChat on Voiceflow project plan.
 - Plain-language practice used here is general good practice for writing clearly. The glossary is a proposal and needs expert review.
-- Status: draft v0.2. Reviewers needed: the owner, a clinician, and people with lived experience.
+- Status: draft v0.3. Reviewers needed: the owner, a clinician, and people with lived experience.
