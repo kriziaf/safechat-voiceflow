@@ -13,3 +13,4 @@ SafeChat architecture on Voiceflow instead of Rasa. Plan docs: `docs/specs/`. Lo
 - Keep dataset text verbatim. `Source` is `UNVERIFIED` until a real citation exists. `Region` "Unspecified" is not confirmed US.
 - Health and crisis content: information only. Do not write crisis or medical advice wording; the owner or a clinician supplies it.
 - `data/raw/` is gitignored (unknown license); never commit it.
+- Bot-written text (greeting, source line, no-answer, errors, feedback) follows `docs/Safe_Chats_Voice_and_Tone_Guide.docx`. Source answers stay verbatim. Decline and crisis wording is supplied by the owner or a clinician; leave it as a placeholder.
