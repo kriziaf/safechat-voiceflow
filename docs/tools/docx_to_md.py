@@ -19,6 +19,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+
+# Sections also written as their own small Markdown file, for tools such as
+# Voiceflow that read instructions: (Word file, heading regex, output file).
+EXTRACTS = [
+    ("docs/Safe_Chats_Voice_and_Tone_Guide.docx", r"^## \d+\. Rules for a chat greeting$",
+     "voiceflow/playbook/chat-greeting-rules.md"),
+]
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 NS = {"w": W[1:-1]}
 
@@ -134,6 +141,19 @@ def convert(path: Path) -> str:
     return "\n\n".join(out) + "\n"
 
 
+def extract_section(md: str, heading_regex: str, source: str) -> str:
+    """Return one level-2 section as a standalone Markdown file."""
+    lines = md.split("\n")
+    start = next(i for i, ln in enumerate(lines) if re.match(heading_regex, ln))
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    body = lines[start + 1:end]
+    body = [("## " + ln[4:]) if ln.startswith("### ") else ln for ln in body]
+    title = re.sub(r"^## \d+\.\s*", "", lines[start])
+    head = [f"# {title}", "",
+            f"> Generated from `{source}` by `make docs-md`. Edit the Word file, then regenerate.", ""]
+    return "\n".join(head + body).rstrip() + "\n"
+
+
 def main(argv):
     files = [Path(a).resolve() for a in argv[1:]] or sorted(
         list((REPO / "docs").glob("*.docx")) + list((REPO / "docs" / "specs").glob("*.docx"))
@@ -142,6 +162,12 @@ def main(argv):
         dst = f.with_suffix(".md")
         dst.write_text(convert(f), encoding="utf-8")
         print(f"{f.relative_to(REPO)} -> {dst.relative_to(REPO)}")
+        for src, regex, out in EXTRACTS:
+            if f == (REPO / src).resolve():
+                target = REPO / out
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(extract_section(dst.read_text(encoding="utf-8"), regex, src), encoding="utf-8")
+                print(f"{f.relative_to(REPO)} (section) -> {out}")
     return 0
 
 

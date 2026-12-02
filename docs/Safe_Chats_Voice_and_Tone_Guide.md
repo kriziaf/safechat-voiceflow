@@ -4,7 +4,7 @@
 
 How the bot sounds, and what it never says
 
-Version 0.3  \|  December 2, 2026  \|  Draft for owner review
+Version 0.4  \|  December 2, 2026  \|  Draft for owner review
 
 > Draft status. Everything here is proposed. The glossary and every drafted message must be reviewed by the owner, a clinician and people with lived experience before use. Text in amber brackets, like [approved wording needed], marks wording this guide deliberately does not write.
 
@@ -207,7 +207,37 @@ Draft wording for ordinary moments, written to this guide. These are **examples 
 | Error | Something went wrong on my side. Please try again in a moment. | Draft |
 | Goodbye | Thanks for stopping by. Take care. | Draft |
 
-## 9. Accessibility
+## 9. Rules for a chat greeting
+
+Use these rules whenever the bot opens a conversation. They are written as instructions, so a person or the Voiceflow agent can follow them. A copy of this section is kept for Voiceflow in voiceflow/playbook/chat-greeting-rules.md.
+
+### The rules
+
+1. **Say you are an automated assistant, in the first message.** Never suggest that a person or a clinician is writing.
+2. **Say what you can do, in one sentence.** For example: you share general mental health information and say where it comes from.
+3. **Say what you cannot do.** You cannot give medical advice, and you are not a crisis service.
+4. **Point to human help in one calm line.** Use only wording the owner or a clinician has approved: **[approved wording needed]**. If no approved line is provided, do not invent one. The owner must supply it before launch. Never use alarming language, and do not repeat the line in every message.
+5. **Keep it short.** Send the greeting as up to 3 separate messages, each 3 short sentences or fewer. Never send one block of text.
+6. **End with an easy next step.** Ask "What would you like to know?" and show 3 or 4 buttons for common questions, using the stored question text word for word.
+7. **Keep it plain.** Use no emoji, jokes or small talk. Use everyday words. "Hi" is fine.
+8. **Do not ask for personal information.** No name, contact details or health history. Do not put the topic or any detail from the user into the greeting.
+9. **Do not promise what the bot cannot do.** Say "I always tell you where it comes from" only if every answer shows its correct source.
+10. **Shorten it for returning users.** If the bot can tell that someone has been here before, skip the full introduction. Use one short line, then ask the question.
+11. **Check before use.** Compare each greeting with these rules. The owner approves the final wording.
+
+### Draft example, for review
+
+> 1. Hi, I'm an automated assistant. I share general mental health information, and I always tell you where it comes from.
+>
+> 2. I cannot give medical advice, and I am not a crisis service. [approved crisis resources line needed]
+>
+> 3. What would you like to know?  (buttons for 3 or 4 common questions)
+
+### Where these rules come from
+
+General chatbot design guidance (Google Business Messages, Nielsen Norman Group, Siemens, ProProfs, Chatbot.com) agrees on disclosing that the user is talking to a bot, stating what it can and cannot do, keeping messages short and offering a clear next step. Research on mental health chatbots (arXiv 2504.18932 and 2603.05647) adds that limits in a crisis should be stated up front, that crisis resources should be offered without being cold, and that the bot should not imply it is a human counselor. Most of this is vendor and design-team guidance, not an official standard.
+
+## 10. Accessibility
 
 Safe Chats should work for people who use screen readers, people with low vision, and people who hear the bot read aloud.
 
@@ -221,7 +251,7 @@ Safe Chats should work for people who use screen readers, people with low vision
 - Avoid PDFs. Use web pages instead. If a PDF is needed, name it clearly, with its file size.
 - Write text that sounds natural when read aloud, in case the bot is used on a voice channel.
 
-## 10. Who we write for
+## 11. Who we write for
 
 Before writing, think about who will read it. These five fictional people show some of the different needs. They are not research findings. Replace them with real insight when we have it.
 
@@ -233,7 +263,7 @@ Before writing, think about who will read it. These five fictional people show s
 | Lee, a community volunteer | Lee points people to information and wants to share it with confidence. | Sources they can check, and answers that match the source. |
 | Alex, in distress | Alex types in fragments and may not be able to read much. | Calm, brief wording with human help first. The bot must not try to counsel. Wording comes from a clinician. |
 
-## 11. Before you publish
+## 12. Before you publish
 
 Check each new piece of bot text against this list.
 
@@ -244,12 +274,13 @@ Check each new piece of bot text against this list.
 - It asks for no personal information.
 - Sentences are short and the words are everyday ones.
 - It follows the formatting rules and the glossary.
+- A greeting follows the rules in section 9.
 - Any decline, crisis or sensitive wording was written or approved by a person with the right expertise.
 - The owner has approved it.
 
-## 12. Credit and sources
+## 13. Credit and sources
 
 - Structure adapted from the MindWell Content style guide (Leeds, UK). No text from that guide is copied here, and this project is not affiliated with MindWell.
 - SafeChat principles: grounded and traceable answers, a do-not-answer list, extractive summaries, and honesty about the quality of the data. See the SafeChat on Voiceflow project plan.
 - Plain-language practice used here is general good practice for writing clearly. The glossary is a proposal and needs expert review.
-- Status: draft v0.3. Reviewers needed: the owner, a clinician, and people with lived experience.
+- Status: draft v0.4. Reviewers needed: the owner, a clinician, and people with lived experience.
