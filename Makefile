@@ -2,7 +2,7 @@
 # either uv or python3.11. On Windows use WSL or Git Bash.
 PY ?= python3
 
-.PHONY: help check validate test setup intents rebuild-data docs-md
+.PHONY: help check validate test setup intents rebuild-data docs-md views
 
 help:
 	@echo "make check         validate the data and run the tests"
@@ -11,6 +11,7 @@ help:
 	@echo "make setup         clone upstream (pinned) + venv + NLTK data, outside this repo"
 	@echo "make intents       run intent generation and write data/output/"
 	@echo "make rebuild-data  rebuild data/input from data/raw/Mental_Health_FAQ.csv"
+	@echo "make views         build short and chunked views of each answer (data/output/)"
 	@echo "make docs-md       regenerate the .md copy of every Word document in docs/"
 
 check: validate test
@@ -35,3 +36,6 @@ rebuild-data:
 
 docs-md:
 	$(PY) docs/tools/docx_to_md.py
+
+views:
+	$(PY) data/tools/build_answer_views.py

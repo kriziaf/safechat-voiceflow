@@ -21,6 +21,8 @@ You need git, curl, python3 (3.9+) and either [`uv`](https://docs.astral.sh/uv/)
 | Run intent generation (writes `data/output/`) | `make intents` |
 | Rebuild the CSVs from the raw FAQ | `make rebuild-data` |
 | Regenerate the Markdown copies of the Word docs | `make docs-md` |
+| Build short and chunked views of each answer | `make views` |
+| Check bot replies for wrong source, truncation or changed text | `python data/tools/check_replies.py replies.txt` |
 
 `make help` lists them. Without `make`, each target maps to a command in the `Makefile`.
 
